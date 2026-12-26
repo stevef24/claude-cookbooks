@@ -16,7 +16,7 @@ def get_assert(output, context):
     expected_result = {"name": "Julia Clark", "age": 64, "salary": 103699.17}
 
     if row:
-        actual_result = {"name": row[0], "age": row[1], "salary": row[2]}
+        actual_result = dict(zip(expected_result, row, strict=False))
         data_match = actual_result == expected_result
     else:
         data_match = False
